@@ -7,7 +7,7 @@ name = "scikit-rmt"
 dynamic = ["version"]
 description = "Random Matrix Theory Python package"
 readme = "README.md"
-requires-python = ">=3.8,<3.13"
+requires-python = ">=3.8"
 license = { text = "BSD-3-Clause" }
 authors = [
     { name = "Alejandro Santorum Varela", email = "alejandro.santorum@gmail.com" },
@@ -26,14 +26,15 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Mathematics",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
-    "numpy>=1.21.6,<=1.26.4",
-    "scipy>=1.7.3,<=1.12.0",
-    "matplotlib>=3.5.3,<=3.8.4",
-    "scikit-learn>=1.3.0,<=1.7.0",
+    "numpy>=1.21.6,<3",
+    "scipy>=1.7.3,<2",
+    "matplotlib>=3.5.3,<4",
+    "scikit-learn>=1.3.0,<2",
 ]
 
 [project.urls]

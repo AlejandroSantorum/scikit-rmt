@@ -3,9 +3,11 @@
 Testing module that checks Tracy-Widom distribution approximator.
 '''
 
-from numpy.testing import assert_almost_equal
+import pytest
+import numpy as np
+from numpy.testing import assert_allclose, assert_almost_equal
 
-from skrmt.ensemble.tracy_widom_approximator import TW_Approximator
+from skrmt.ensemble.tracy_widom_approximator import TW_Approximator, _derivative
 
 
 def test_cdf_approximation():
@@ -34,3 +36,12 @@ def test_cdf_approximation():
     assert_almost_equal(tw.cdf(6.0), 0.9999999999961827, decimal=8)
     assert_almost_equal(tw.cdf(7.0), 0.9999999999999811, decimal=9)
     assert_almost_equal(tw.cdf(8.0), 0.9999999999999999, decimal=10)
+
+
+@pytest.mark.parametrize("order", [5, 7])
+def test_derivative_exact_on_polynomials(order):
+    """Testing that the central differences are exact for polynomials of degree < order.
+    """
+    poly = np.polynomial.Polynomial(np.arange(1.0, order + 1.0))
+    x = np.linspace(0.5, 2.0, 4)
+    assert_allclose(_derivative(poly, x, dx=0.1, order=order), poly.deriv()(x), rtol=1e-12)

@@ -66,7 +66,7 @@ pip install scikit-rmt
 ```
 
 ### Requirements
-*scikit-rmt* supports Python 3.8 through 3.12.
+*scikit-rmt* supports Python 3.8 through 3.13.
 
 *scikit-rmt* depends on the following packages:
 * [numpy](https://github.com/numpy/numpy) - The fundamental package for scientific computing with Python
