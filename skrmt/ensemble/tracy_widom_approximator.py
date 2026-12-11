@@ -75,11 +75,9 @@ Modifications by Alejandro Santorum under the following license:
     OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 """
 
-import warnings
 from typing import Union
 import numpy as np
 from scipy.interpolate import interp1d
-from scipy.misc import derivative
 from scipy.optimize import brentq
 
 # pylint: disable=line-too-long
@@ -135,6 +133,25 @@ def _find_u_v (x, f, dlnf, N, a, b, c):
     return u, v
 
 
+# Central-difference weights for the first derivative, indexed by number of points.
+_FIRST_DERIV_WEIGHTS = {
+    5: np.array([1, -8, 0, 8, -1]) / 12.0,
+    7: np.array([-1, 9, -45, 0, 45, -9, 1]) / 60.0,
+}
+
+
+def _derivative(func, x0, dx, order):
+    """First derivative of func at x0 by central differences on `order` points.
+
+    Same as scipy.misc.derivative(func, x0, dx=dx, order=order), which SciPy 1.15
+    removed, for the two orders used in this module.
+    """
+    val = 0.0
+    for k, weight in enumerate(_FIRST_DERIV_WEIGHTS[order]):
+        val += weight * func(x0 + (k - order // 2) * dx)
+    return val / dx
+
+
 class TW_Approximator:
     """Provide the Tracy-Widom distribution functions for beta = 1, 2, or 4.
 
@@ -160,8 +177,6 @@ class TW_Approximator:
         Returns:
             A TW_Approximator class instance with methods cdf, pdf, and cdfinv.
         """
-        self.__supress_derivative_warnings()
-
         b = int(beta)
         if b == 1:
             digits = _digits_1
@@ -184,13 +199,13 @@ class TW_Approximator:
         self.__xlim = (x[1], x[-2])
         self.__cdf = interp1d(x, y, kind='cubic', bounds_error=False)
 
-        dlnf = derivative(lambda xx: np.log(self.__cdf(-xx)), -x[1], \
+        dlnf = _derivative(lambda xx: np.log(self.__cdf(-xx)), -x[1], \
                 dx=3.33e-3, order=7)
         self.__para_n = _para_n[ib] \
                 + list(_find_u_v(-x[1], y[1], dlnf, *_para_n[ib]))
         self.__asym_n = lambda xx: _f(-xx, *self.__para_n)
 
-        dlnf = derivative(lambda xx: np.log(1.-self.__cdf(xx)), x[-2], \
+        dlnf = _derivative(lambda xx: np.log(1.-self.__cdf(xx)), x[-2], \
                 dx=3.33e-3, order=7)
         self.__para_p = _para_p[ib] + list(_find_u_v(x[-2], 1.-y[-2], dlnf, \
                 *_para_p[ib]))
@@ -198,18 +213,6 @@ class TW_Approximator:
 
         x = np.linspace(-8, 4, 2401)
         y = self.cdf(x)
-
-
-    def __supress_derivative_warnings(self):
-        """
-        Suppress deprecation warnings from scipy.misc.derivative,
-        which is not actually deprecated in v1.12.0.
-        """
-        warnings.filterwarnings(
-            "ignore",
-            category=DeprecationWarning,
-            message="scipy.misc.derivative is deprecated in SciPy v1.10.0; and will be completely removed in SciPy v1.12.0.",
-        )
 
 
     def cdf(self, x: Union[float, np.ndarray]) -> Union[float, np.ndarray]:
@@ -222,7 +225,6 @@ class TW_Approximator:
         Returns:
             y (float or array-like): result of y = cdf(x).
         """
-        self.__supress_derivative_warnings()
         xa = np.asanyarray(x)
         scalar = xa.ndim==0
         if scalar:
@@ -246,4 +248,4 @@ class TW_Approximator:
             y (float or array-like): result of y = pdf(x).
         """
         xa = np.asanyarray(x)
-        return derivative(self.cdf, xa, dx=0.08, order=5)
+        return _derivative(self.cdf, xa, dx=0.08, order=5)
