@@ -6,6 +6,7 @@ Testing law module for spectral law simulations
 import os
 import pytest
 import numpy as np
+from numpy.testing import assert_allclose, assert_array_equal
 
 from skrmt.ensemble import WignerSemicircleDistribution
 from skrmt.ensemble import MarchenkoPasturDistribution
@@ -769,6 +770,37 @@ class TestTracyWidomDistribution:
         assert twd.cdf(-1) > 0.0
         assert twd.cdf(100) > 0.99999
         assert twd.pdf(-100) < 1e-10
+
+    @pytest.mark.parametrize("beta", [1, 2, 4])
+    def test_twd_sf(self, beta):
+        """Testing TracyWidomDistribution survival function
+        """
+        twd = TracyWidomDistribution(beta=beta)
+        x = np.linspace(-3.5, 0.5, 21)  # within the table for every beta
+        assert_array_equal(twd.sf(x), 1.0 - twd.cdf(x))
+
+    # (x, cdf(x)) in the left tail and (x, sf(x)) in the right tail, from Fredholm determinants
+    # in 400-bit arithmetic, and the relative errors allowed there
+    @pytest.mark.parametrize("beta, left, right, rtol_left, rtol_right", [
+        (1, [(-6.0, 2.707319325304773e-06), (-10.0, 3.159037903199564e-22)],
+            [(4.0, 2.2034448743299864e-04), (6.0, 1.940814072646217e-06),
+             (20.0, 1.8759060994770326e-28)], 2e-5, 2e-3),
+        (2, [(-6.0, 1.062254674124451e-08), (-10.0, 4.212259009659902e-37)],
+            [(3.0, 2.9940433923516922e-06), (6.0, 3.817232659009459e-12),
+             (20.0, 3.528419740308746e-56)], 1e-4, 1e-2),
+        (4, [(-6.0, 1.451774540059169e-09), (-10.0, 8.606972219273031e-47)],
+            [(1.0, 1.7602863436760846e-05), (2.0, 8.333378986727914e-08),
+             (6.0, 1.595671686527928e-20), (20.0, 8.310974601749242e-95)], 2e-3, 1e-10),
+    ])
+    def test_twd_tails(self, beta, left, right, rtol_left, rtol_right):
+        """Testing TracyWidomDistribution cdf in the left tail and survival function in the
+        right tail
+        """
+        twd = TracyWidomDistribution(beta=beta)
+        x, cdf = np.array(left).T
+        assert_allclose(twd.cdf(x), cdf, rtol=rtol_left)
+        x, sf = np.array(right).T
+        assert_allclose(twd.sf(x), sf, rtol=rtol_right)
 
     def test_twd_plot_pdf(self):
         """Testing TracyWidomDistribution plot pdf

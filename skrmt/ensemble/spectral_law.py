@@ -671,6 +671,9 @@ class TracyWidomDistribution(rv_continuous):
         - Borot, G. and Nadal, C.
             "Right tail expansion of Tracy-Widom beta laws".
             Random Matrices: Theory and Applications. 01.03. (2012).
+        - Bornemann, F.
+            "On the numerical evaluation of distributions in random matrix theory: a review".
+            Markov Processes and Related Fields. 16. (2010): 803-866.
 
     """
 
@@ -718,6 +721,20 @@ class TracyWidomDistribution(rv_continuous):
         """
         # pylint: disable=arguments-differ
         return self.tw_approx.cdf(x)
+
+    def _sf(self, x: Union[float, np.ndarray]) -> Union[float, np.ndarray]:
+        """Computes survival function (1 - CDF) of the Tracy-Widom Law.
+
+        Args:
+            x (float or ndarray): value or (numpy) array of values in which compute the
+                survival function.
+
+        Returns:
+            float or numpy array with the computed survival function in the given value(s).
+
+        """
+        # pylint: disable=arguments-differ
+        return self.tw_approx.sf(x)
 
     def plot_pdf(
         self,

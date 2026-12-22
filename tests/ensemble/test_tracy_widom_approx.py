@@ -8,6 +8,13 @@ import numpy as np
 from numpy.testing import assert_allclose, assert_almost_equal
 
 from skrmt.ensemble.tracy_widom_approximator import TW_Approximator, _derivative
+from skrmt.ensemble.tracy_widom_approximator import _f, _dlnf_dx, _find_u_v
+from skrmt.ensemble.tracy_widom_approximator import _para_n, _para_p, _ends_n, _ends_p
+from skrmt.ensemble.tracy_widom_fredholm import TW_Fredholm
+
+
+# The ends of the table, where the tail expansions take over
+_TABLE_ENDS = {1: (-3.88, 3.58), 2: (-3.88, 2.48), 4: (-3.98, 0.68)}
 
 
 def test_cdf_approximation():
@@ -45,3 +52,29 @@ def test_derivative_exact_on_polynomials(order):
     poly = np.polynomial.Polynomial(np.arange(1.0, order + 1.0))
     x = np.linspace(0.5, 2.0, 4)
     assert_allclose(_derivative(poly, x, dx=0.1, order=order), poly.deriv()(x), rtol=1e-12)
+
+
+@pytest.mark.parametrize("beta", [1, 2, 4])
+def test_tail_constants(beta):
+    """Testing the values and slopes at the ends of the table, which the tail expansions are
+    fitted to, against the CDF and the PDF computed from Fredholm determinants.
+    """
+    ib = [1, 2, 4].index(beta)
+    tw = TW_Fredholm(beta=beta)
+    x0, x1 = _TABLE_ENDS[beta]
+
+    assert_allclose(_ends_n[ib], [tw.cdf(x0), -tw.pdf(x0)/tw.cdf(x0)], rtol=1e-10)
+    if beta != 4:
+        assert_allclose(_ends_p[ib], [tw.sf(x1), -tw.pdf(x1)/tw.sf(x1)], rtol=1e-10)
+
+
+def test_find_u_v():
+    """Testing that the fitted tail expansions have the given values and slopes.
+    """
+    left = [(-ends[0], _para_n[ib], _ends_n[ib]) for ib, ends in enumerate(_TABLE_ENDS.values())]
+    right = [(_TABLE_ENDS[beta][1], _para_p[ib], _ends_p[ib]) for ib, beta in enumerate([1, 2])]
+
+    for x, para, (f, dlnf) in left + right:
+        para = list(para) + list(_find_u_v(x, f, dlnf, *para))
+        assert_allclose(_f(x, *para), f, rtol=1e-12)
+        assert_allclose(_dlnf_dx(x, *para), dlnf, rtol=1e-12)
