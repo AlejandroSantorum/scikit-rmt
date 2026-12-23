@@ -490,17 +490,34 @@ in Computer Science (Autonomous University of Madrid), supervised by Alberto Su�
 - It has been revised and improved in 2025 to support Python versions from 3.8 to 3.12.
 - It has been further extended in 2026 to incorporate RMT-based image denoising utilities, with applications to medical imaging.
 
-If you happen to use `scikit-rmt` in your work or research, please cite its GitHub repository:
+If you happen to use `scikit-rmt` in your work or research, please cite both our *SoftwareX* article and the GitHub repository:
 
+### *SoftwareX* Article
+Alejandro Santorum, Alberto Suárez, "scikit-rmt: A python library for random matrix analysis and simulation", *SoftwareX*, Volume 36, 2026, 103267, ISSN 2352-7110, https://doi.org/10.1016/j.softx.2026.103267.
+
+```bibtex
+@article{Santorum2026,
+  title = {scikit-rmt: A python library for random matrix analysis and simulation},
+  journal = {SoftwareX},
+  volume = {36},
+  pages = {103267},
+  year = {2026},
+  issn = {2352-7110},
+  doi = {[https://doi.org/10.1016/j.softx.2026.103267](https://doi.org/10.1016/j.softx.2026.103267)},
+  url = {[https://www.sciencedirect.com/science/article/pii/S2352711026007570](https://www.sciencedirect.com/science/article/pii/S2352711026007570)},
+  author = {Alejandro Santorum and Alberto Suárez}
+}
+```
+
+### GitHub Repository
 A. Santorum, "scikit-rmt", https://github.com/AlejandroSantorum/scikit-rmt, 2021. GitHub repository.
 
-The corresponding BibTex entry is
-```
+```bibtex
 @misc{Santorum2021,
   author = {A. Santorum},
   title = {scikit-rmt},
   year = {2021},
-  howpublished = {\url{https://github.com/AlejandroSantorum/scikit-rmt}},
+  howpublished = {\url{[https://github.com/AlejandroSantorum/scikit-rmt](https://github.com/AlejandroSantorum/scikit-rmt)}},
   note = {GitHub repository}
 }
 ```

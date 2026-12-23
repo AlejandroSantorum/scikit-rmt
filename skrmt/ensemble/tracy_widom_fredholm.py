@@ -45,8 +45,8 @@ from scipy.special import airy
 
 # Number of Gauss-Legendre nodes. The error stops decreasing at about 40 nodes.
 _NUM_NODES = 40
-# The half-line is cut at a length x where V_s(x,0)^2 is below exp(-4/3 * 31) ~ 1e-18, relative
-# to V_s(0,0)^2 if s > 0.
+# The half-line is cut at a length x where V_s(x,0)^2 is below exp(-4/3 * 31) ~ 1e-18,
+# relative to V_s(0,0)^2 if s > 0.
 _DECAY = 31.0
 
 
