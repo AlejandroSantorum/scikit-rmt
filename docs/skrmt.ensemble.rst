@@ -60,6 +60,14 @@ skrmt.ensemble.tracy\_widom\_approximator module
    :undoc-members:
    :show-inheritance:
 
+skrmt.ensemble.tracy\_widom\_fredholm module
+--------------------------------------------
+
+.. automodule:: skrmt.ensemble.tracy_widom_fredholm
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 skrmt.ensemble.tridiagonal\_utils module
 ----------------------------------------
 
