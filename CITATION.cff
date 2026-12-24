@@ -1,9 +1,75 @@
 cff-version: 1.2.0
 message: "If you use scikit-rmt in your research or project, please cite it using the following metadata."
-authors:
-- family-names: "Santorum Varela"
-  given-names: "Alejandro"
-  orcid: "https://orcid.org/0000-0003-3555-9501"
+type: software
 title: "scikit-rmt: Random Matrix Theory python package"
+authors:
+  - family-names: "Santorum"
+    given-names: "Alejandro"
+    orcid: "https://orcid.org/0000-0003-3555-9501"
+  - family-names: "Suárez"
+    given-names: "Alberto"
 date-released: 2021-05-14
 url: "https://github.com/AlejandroSantorum/scikit-rmt"
+repository-code: "https://github.com/AlejandroSantorum/scikit-rmt"
+preferred-citation:
+  type: article
+  title: "scikit-rmt: A python library for random matrix analysis and simulation"
+  authors:
+    - family-names: "Santorum"
+      given-names: "Alejandro"
+      orcid: "https://orcid.org/0000-0003-3555-9501"
+    - family-names: "Suárez"
+      given-names: "Alberto"
+  journal: "SoftwareX"
+  volume: 36
+  year: 2026
+  start: 103267
+  issn: "2352-7110"
+  doi: "10.1016/j.softx.2026.103267"
+  url: "https://www.sciencedirect.com/science/article/pii/S2352711026007570"
+  abstract: >-
+    We present scikit-rmt, an open-source Python library for sampling,
+    characterization, and analysis of random matrices. The package provides
+    methods to generate random matrices from the Gaussian, Wishart, MANOVA,
+    and circular ensembles, and to compute and visualize their eigenvalue
+    distributions. Tools are included for the analysis of matrix spectra in the
+    asymptotic limit, where the eigenvalue distribution converges to the Wigner
+    semicircle, Marchenko-Pastur, Tracy-Widom, or MANOVA spectral distribution,
+    depending on the ensemble type. In addition, scikit-rmt includes code for
+    image denoising based on random matrix theory. The library is fully
+    integrated into the Scientific Python ecosystem and is available via the
+    Python Package Index (PyPI). The utility of the package is illustrated
+    through the denoising of medical brain MRI images using Marchenko–Pastur
+    Principal Component Analysis (MP-PCA).
+  keywords:
+    - "Random matrix theory"
+    - "Random matrix ensembles"
+    - "Spectral laws"
+    - "Wigner semicircle distribution"
+    - "Marchenko-pastur distribution"
+    - "Tracy-widom distribution"
+    - "Python"
+references:
+  - type: software
+    title: "scikit-rmt: Random Matrix Theory python package"
+    authors:
+      - family-names: "Santorum"
+        given-names: "Alejandro"
+        orcid: "https://orcid.org/0000-0003-3555-9501"
+    date-released: 2021-05-14
+    url: "https://github.com/AlejandroSantorum/scikit-rmt"
+  - type: article
+    title: "scikit-rmt: A python library for random matrix analysis and simulation"
+    authors:
+      - family-names: "Santorum"
+        given-names: "Alejandro"
+        orcid: "https://orcid.org/0000-0003-3555-9501"
+      - family-names: "Suárez"
+        given-names: "Alberto"
+    journal: "SoftwareX"
+    volume: 36
+    year: 2026
+    start: 103267
+    issn: "2352-7110"
+    doi: "10.1016/j.softx.2026.103267"
+    url: "https://www.sciencedirect.com/science/article/pii/S2352711026007570"
